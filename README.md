@@ -20,9 +20,10 @@ Static website for the SpazaSure Marketplace, published with GitHub Pages.
 Keep `index.html`, `CNAME`, and the verification file at the repository root
 because the site is published from the root of the `main` branch.
 
-The manually curated consumer-safety hub is `news.html`. It combines journalism,
-official updates, analysis, fact-checks and source-provided videos. Keep dates,
-attributions and the original scope of statistics clear when updating its links.
+The manually curated consumer-safety hub is `news.html`. It focuses on South
+African incidents and combines journalism, official updates, analysis,
+fact-checks and source-provided videos. Keep dates, attributions and the
+original scope of statistics clear when updating its links.
 
 ## Local preview
 
