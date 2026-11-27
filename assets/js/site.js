@@ -1,4 +1,4 @@
-const BASE = "https://raw.githubusercontent.com/sphamandlaFuweka/SpazaSure-Marketplace/main/";
+const BASE = "assets/images/";
 
 const imgMap = {
   "img-nav-logo": ["Logo2026.png", "Logo1.png", "logo.png"],
