@@ -27,7 +27,90 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = document.getElementById(id);
     if (el) tryLoad(el, names, 0);
   });
+
+  const form = document.getElementById("contactForm");
+  if (form instanceof HTMLFormElement) setupContactForm(form);
 });
+
+function setupContactForm(form) {
+  const ageRange = form.elements.namedItem("ageRange");
+  const marketingConsent = form.elements.namedItem("marketingConsent");
+  const minorNotice = document.getElementById("marketingConsentMinor");
+  const status = document.getElementById("contactFormStatus");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  const updateMarketingConsent = () => {
+    const isMinor = ageRange.value === "Under 18";
+    if (isMinor) marketingConsent.checked = false;
+    marketingConsent.disabled = isMinor;
+    minorNotice.hidden = !isMinor;
+  };
+
+  ageRange.addEventListener("change", updateMarketingConsent);
+  updateMarketingConsent();
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    status.textContent = "";
+    submitButton.disabled = true;
+    const originalButtonText = submitButton.textContent;
+    submitButton.textContent = "Submitting...";
+
+    const values = new FormData(form);
+    const contact = {
+      firstName: values.get("firstName"),
+      lastName: values.get("lastName"),
+      ageRange: values.get("ageRange"),
+      gender: values.get("gender"),
+      businessName: values.get("businessName"),
+      phone: values.get("phone"),
+      whatsapp: values.get("whatsapp"),
+      email: values.get("email"),
+      userType: values.get("userType"),
+      hasSmartphone: values.get("hasSmartphone"),
+      town: values.get("town"),
+      comments: values.get("comments"),
+      marketingConsent: values.get("marketingConsent") === "yes",
+      website: values.get("website") || "",
+    };
+
+    try {
+      const saved = await fetch(form.dataset.waitlistEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(contact),
+      });
+      const savedResult = await saved.json();
+      if (!saved.ok || savedResult.success === false) {
+        throw new Error(savedResult.message || "We couldn't save your details. Please try again.");
+      }
+
+      try {
+        const emailed = await fetch(form.action, { method: "POST", body: values });
+        const emailResult = await emailed.json();
+        if (!emailed.ok || emailResult.success === false) {
+          throw new Error("email notification failed");
+        }
+        status.textContent = "Thank you. Your details have been received, and we'll be in touch.";
+        status.style.color = "var(--green)";
+      } catch {
+        status.textContent = "Your details were saved, but our email notification did not send. We can still see your submission.";
+        status.style.color = "var(--ink2)";
+      }
+
+      form.reset();
+      updateMarketingConsent();
+    } catch (error) {
+      status.textContent = error instanceof Error
+        ? error.message
+        : "We couldn't submit your details. Please try again.";
+      status.style.color = "var(--red)";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+    }
+  });
+}
 
 const ftData = {
   retailers: [

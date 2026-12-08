@@ -929,8 +929,12 @@ footer{background:var(--blue);padding:56px 5% 32px;position:relative}
     <div class="form-card">
       <div class="form-title">Register your interest</div>
       <div class="form-sub">Free to join. No setup fees. We'll reach out to get you started.</div>
-      <form id="contactForm" method="POST" action="https://api.web3forms.com/submit">
+      <form id="contactForm" method="POST" action="https://api.web3forms.com/submit" data-waitlist-endpoint="https://api.spazasure.co.za/api/public/waitlist/website-interest">
         <input type="hidden" name="access_key" value="4bf9ef37-64d4-40ac-9abe-ef77848c7b18">
+        <div class="fg" aria-hidden="true" style="position:absolute;left:-10000px">
+          <label for="website">Leave this field empty</label>
+          <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
     <div class="fg-row">
     <div class="fg"><label>First name</label><input type="text" name="firstName" placeholder="Sipho" required></div>
     <div class="fg"><label>Last name</label><input type="text" name="lastName" placeholder="Dlamini" required></div>
@@ -994,8 +998,18 @@ footer{background:var(--blue);padding:56px 5% 32px;position:relative}
     <label>Comments, questions, or specific needs</label>
     <textarea name="comments" rows="4" placeholder="Tell us more about your business or what products you are looking for..."></textarea>
   </div>
+
+  <div class="fg">
+    <label style="display:flex;align-items:flex-start;gap:10px">
+      <input id="marketingConsent" type="checkbox" name="marketingConsent" value="yes" style="width:auto;margin-top:3px">
+      <span>I am 18 or older and agree to receive SpazaSure offers and promotional SMS. This is optional; I can opt out at any time.</span>
+    </label>
+    <small id="marketingConsentMinor" hidden>Promotional SMS is for adults. You can still submit your interest; you will not be added to the SMS marketing list.</small>
+    <small>We use your details to respond to your registration interest. See our <a href="https://portal.spazasure.co.za/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</small>
+  </div>
   
   <button type="submit" class="btn-submit">Register now — it's free</button>
+  <p id="contactFormStatus" class="form-sub" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>

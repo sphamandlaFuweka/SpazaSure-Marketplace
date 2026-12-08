@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25449A">
+  <title>Stop SpazaSure marketing SMS</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f7ff; color: #3a3a5e; font: 16px Arial, sans-serif; }
+    main { width: min(440px, calc(100% - 32px)); box-sizing: border-box; padding: 28px; background: white; border-radius: 18px; box-shadow: 0 8px 32px #25449a1a; }
+    h1 { margin-top: 0; color: #25449a; font-size: 24px; }
+    p { line-height: 1.55; }
+    label { display: block; margin: 20px 0 6px; font-weight: 700; }
+    input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #c5cfe8; border-radius: 8px; font-size: 16px; }
+    button { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 24px; background: #25449a; color: white; font-size: 16px; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #status { min-height: 24px; color: #25449a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Stop marketing SMS</h1>
+    <p>Enter the South African mobile number that received the SpazaSure promotional text. We’ll remove it from SpazaSure marketing SMS lists.</p>
+    <form id="optOutForm">
+      <label for="phone">Mobile number</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+27 71 000 0000" required>
+      <button type="submit">Opt out</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById("optOutForm");
+    const status = document.getElementById("status");
+    const button = form.querySelector("button");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "";
+      button.disabled = true;
+      try {
+        const response = await fetch("https://api.spazasure.co.za/api/sms/opt-out/public", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ phone: form.elements.phone.value }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "We couldn't process the opt-out. Check the number and try again.");
+        status.textContent = result.message || "Your number has been opted out.";
+        form.reset();
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : "We couldn't process the opt-out. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
