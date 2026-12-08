@@ -1,3 +1,4 @@
+(() => {
 const BASE = "assets/images/";
 
 const imgMap = {
@@ -167,3 +168,4 @@ function closeLightbox() {
     document.body.style.overflow = "auto";
   }
 }
+})();
