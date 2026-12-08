@@ -5,50 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Curated South African coverage of illicit and counterfeit goods, food safety, and consumer protection.">
   <title>News &amp; Consumer Safety | SpazaSure</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/latin-500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/latin-600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/latin-700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/latin-800.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/latin-900.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/latin-600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/latin-700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/latin-800.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/latin-900.css">
   <link rel="stylesheet" href="assets/css/news.css">
   <script src="assets/js/news.js" defer></script>
 </head>
 <body>
-  <header class="news-header">
-    <nav class="news-nav" aria-label="Main navigation">
-      <a class="news-brand" href="index.html" aria-label="SpazaSure home">
-        <img src="assets/images/Logo2026.png" alt="SpazaSure">
-      </a>
-      <div class="news-nav-links">
-        <a href="index.html">Home</a>
-        <a href="#latest" aria-current="page">News &amp; safety</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
+  <div class="notice">Now on Google Play for Android. iPhone version coming soon. <a href="index.html#download">Get the app</a></div>
+  <header><div class="wrap">
+    <a class="brand" href="index.html" aria-label="SpazaSure home"><img src="assets/images/brand-logo.png" alt="SpazaSure"><div class="sl">Know what you buy!</div></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="#latest" aria-current="page">News &amp; safety</a>
+      <a href="index.html#download">Get the app</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
-  </header>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.spazasure.spazasure_app" target="_blank" rel="noopener">Download app</a>
+  </div></header>
 
   <main>
-    <section class="news-hero">
-      <div class="news-container">
-        <p class="eyebrow">South Africa · Consumer safety</p>
-        <h1>Know what’s behind the label.</h1>
-        <p class="hero-copy">A curated reading list on illicit trade, counterfeit goods, food safety and the people affected by unsafe products.</p>
-        <a class="hero-link" href="#latest">Explore the timeline <span aria-hidden="true">↓</span></a>
+    <section class="news-hero navy">
+      <svg class="curve" viewBox="0 0 700 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M700 40C470 40 300 160 270 360C250 500 190 560 90 600" fill="none" stroke="#FBB81C" stroke-width="7"/><path d="M700 140C540 150 420 240 400 400" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/></svg>
+      <div class="wrap">
+        <span class="kick">South Africa · Consumer safety</span>
+        <h1 class="H">Know what’s<span>behind the label.</span></h1>
+        <p class="lead">A curated reading list on illicit trade, counterfeit goods, food safety and the people affected by unsafe products.</p>
+        <a class="btn" href="#latest">Explore the timeline <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="news-container archive-note" aria-label="How to read the figures">
-      <div class="archive-mark" aria-hidden="true">SA</div>
-      <div>
-        <h2>Read South African incident counts in context</h2>
-        <p>Figures below come from different dates and provinces. Each is attributed to its original source and scope; early Gauteng and later national updates should not be combined.</p>
-      </div>
-    </section>
+    <div class="wrap">
+      <section class="archive-note" aria-label="How to read the figures">
+        <div class="archive-mark" aria-hidden="true">SA</div>
+        <div>
+          <h2>Read South African incident counts in context</h2>
+          <p>Figures below come from different dates and provinces. Each is attributed to its original source and scope; early Gauteng and later national updates should not be combined.</p>
+        </div>
+      </section>
+    </div>
 
-    <section class="news-container latest-section" id="latest">
+    <section class="wrap latest-section" id="latest">
       <div class="section-heading">
         <div>
-          <p class="eyebrow eyebrow-dark">The reading list</p>
-          <h2>Coverage &amp; context</h2>
-          <p class="section-copy">Browse dated reporting, official updates, analysis, fact-checks and videos. This is a manually curated archive, not a live news feed.</p>
+          <span class="kick">The reading list</span>
+          <h2 class="H">Coverage &amp; context</h2>
+          <p class="lead section-copy">Browse dated reporting, official updates, analysis, fact-checks and videos. This is a manually curated archive, not a live news feed.</p>
         </div>
         <a class="source-home-link" href="https://www.gov.za/" target="_blank" rel="noopener noreferrer">South African Government ↗</a>
       </div>
@@ -197,12 +205,12 @@
       <p class="empty-state" id="news-empty" hidden>No coverage matches that search. Try another topic or keyword.</p>
     </section>
 
-    <section class="reporting-section">
-      <div class="news-container reporting-inner">
+    <section class="reporting-section navy">
+      <div class="wrap reporting-inner">
         <div>
-          <p class="eyebrow">Consumer reminder</p>
-          <h2>Unsure about a product?</h2>
-          <p>Don’t consume a product you suspect is unsafe. Keep its packaging and proof of purchase if it’s safe to do so, and contact the relevant health or consumer-protection authority. If someone is unwell, seek medical help.</p>
+          <span class="kick">Consumer reminder</span>
+          <h2 class="H">Unsure about a product?</h2>
+          <p class="lead">Don’t consume a product you suspect is unsafe. Keep its packaging and proof of purchase if it’s safe to do so, and contact the relevant health or consumer-protection authority. If someone is unwell, seek medical help.</p>
         </div>
         <div class="reporting-card">
           <h3>Report suspected illicit trade</h3>
@@ -213,18 +221,29 @@
       </div>
     </section>
 
-    <aside class="news-container source-note">
-      <h2>About these sources</h2>
-      <p>This archive focuses on South African incidents and combines local journalism, official government statements, academic analysis, fact-checking and publisher videos. YCHP describes itself as a Consumer Goods Council of South Africa initiative with industry partners; its R280 billion figure is attributed to its industry-commissioned study and covers illicit trade across 12 sectors. Summaries preserve each source’s scope and date.</p>
-      <a href="https://ychp.co.za/" target="_blank" rel="noopener noreferrer">Your Choice Has Power (YCHP) ↗</a>
+    <aside class="source-note">
+      <div class="wrap">
+        <span class="kick">Our sources</span>
+        <h2 class="H">About these sources</h2>
+        <p>This archive focuses on South African incidents and combines local journalism, official government statements, academic analysis, fact-checking and publisher videos. YCHP describes itself as a Consumer Goods Council of South Africa initiative with industry partners; its R280 billion figure is attributed to its industry-commissioned study and covers illicit trade across 12 sectors. Summaries preserve each source’s scope and date.</p>
+        <a class="src-link" href="https://ychp.co.za/" target="_blank" rel="noopener noreferrer">Your Choice Has Power (YCHP) ↗</a>
+      </div>
     </aside>
   </main>
 
-  <footer class="news-footer">
-    <div class="news-container footer-inner">
-      <a href="index.html">SpazaSure home</a>
-      <p>Curated coverage · South Africa</p>
+  <div class="bars"><i style="background:#2A4BA6"></i><i style="background:#FBB81C"></i><i style="background:#109A4E"></i><i style="background:#E8242B"></i></div>
+  <footer><div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><img src="assets/images/brand-logo-light.png" alt="SpazaSure"><div class="sl">Know what you buy!</div>
+        <p>Helping South African spaza shops buy smart, sell more and keep their communities safe.</p></div>
+      <div><h4>SpazaSure</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#partners">Partners</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>News</h4><ul><li><a href="#latest">Coverage &amp; context</a></li><li><a href="tel:0800014856">Report illicit trade</a></li><li><a href="https://ychp.co.za/" target="_blank" rel="noopener noreferrer">YCHP ↗</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="index.html#download">Get the app</a></li><li><a href="mailto:info@spazasure.co.za">Email us</a></li><li><a href="tel:+27764403803">076 440 3803</a></li></ul></div>
+      <div><h4>Get the app</h4><a class="store" href="https://play.google.com/store/apps/details?id=com.spazasure.spazasure_app" target="_blank" rel="noopener"><svg width="26" height="29" viewBox="0 0 30 33" aria-hidden="true"><path d="M1 1l17 16L1 32c-.6-.3-1-1-1-1.8V2.8C0 2 .4 1.3 1 1z" fill="#00D3FF"/><path d="M23.5 11.5L18 17 1 1c.3-.2.8-.2 1.3.1z" fill="#00F076"/><path d="M23.5 22.5L18 17 1 32c.3.2.8.2 1.3-.1z" fill="#F83C49"/><path d="M28.5 14.6c1.3.8 1.3 2.1 0 2.8l-5 3.1L18 17l5.5-5.5z" fill="#FFCE00"/></svg><div><small>GET IT ON</small><b>Google Play</b></div></a></div>
     </div>
-  </footer>
+    <div class="fbot"><span>© 2026 SpazaSure. All rights reserved.</span><span>Curated coverage · South Africa</span></div>
+  </div></footer>
+
+  <div class="mbar"><div>SpazaSure app<small>Free on Google Play</small></div><a href="https://play.google.com/store/apps/details?id=com.spazasure.spazasure_app" target="_blank" rel="noopener">Get it</a></div>
 </body>
 </html>
